@@ -1,0 +1,21 @@
+name: Profile links stay in README
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Reject profile links copied into AGENTS.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check AGENTS.md does not repeat README.md links
+        run: scripts/check-single-profile-source.sh
