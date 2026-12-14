@@ -19,3 +19,13 @@ jobs:
 
       - name: Check AGENTS.md does not repeat README.md links
         run: scripts/check-single-profile-source.sh
+
+  start-here-names:
+    name: Start here names match the feature map
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check the feature map names the README Start here links
+        run: scripts/check-start-here-names.sh
